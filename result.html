@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+
+    <div class="containers glass-box">
+        <h2>🌾 Crop Yield Prediction Result</h2>
+
+        {% if result %}
+            <div class="result-box">
+                <h3>Your Predicted Yield:</h3>
+                <p class="value">{{ result }} kg/hectare</p>
+            </div>
+        {% else %}
+            <p>No result yet. Please try again.</p>
+        {% endif %}
+           <br>
+           
+           <a href="/predict">
+            <button>Back</button>
+           </a>
+          <a href="/index">
+            <button>Home</button>
+          </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            background-color: #2e7d32;
+            color: black;
+            font-family: Arial;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+   
+<div class="container glass-box con ">
+
+<h2>Predicted Values (Next 7 Days)</h2>
+
+<!-- 🔹 TABLE FIRST -->
+<table border="1" cellpadding="10" style="width:100%; text-align:center;">
+  <tr>
+    <th>Day</th>
+    <th>Temperature (°C)</th>
+    <th>Humidity (%)</th>
+    <th>Rainfall (mm)</th>
+    <th>Weather</th>
+  </tr>
+
+  {% for row in weather_data %}
+  <tr>
+    <td>{{ row.day }}</td>
+    <td>{{ row.Temperature }}</td>
+    <td>{{ row.humidity }}</td>
+    <td>{{ row.rainfall }}</td>
+    <td>{{ row.weather }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br><br>
+<h2>Weather Prediction in Graph</h2>
+
+<!-- 🔹 GRAPH AFTER TABLE -->
+<img src="{{ url_for('static', filename='weather.png') }}"
+     alt="Weather Graph"
+     style="width:80%; display:block; margin:auto;">
+
+
+<br><br>
+<a href="/weather"><button>Back</button></a>
+</div>
+</body>
+</html>

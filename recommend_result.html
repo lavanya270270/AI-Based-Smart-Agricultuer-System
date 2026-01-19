@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommendation Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg">
+<div class="container glass-box level">
+
+    <h2>Recommended Crops</h2>
+
+    <p>Top 3 AI-generated recommendations:</p>
+     <ol type="1">
+       {% for crop in crops %}
+       <li>{{ crop }}</li>
+       {% endfor %}
+     </ol>
+    <a href="/crop_recommendation">
+        <button>Back</button> 
+    </a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Protection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="containers glass-box">
+<h2>AI Based Crop Protection</h2>
+
+<form method="POST">
+    <label for="crop">Select Crop:</label>
+<select id="crop" name="crop">
+    <option value="Rice">Rice</option>
+    <option value="Tomato">Tomato</option>
+    <option value="Cotton">Cotton</option>
+    <option value="Mustard">Mustard</option>
+    <option value="Sunflower">Sunflower</option>
+    <option value="Banana">Banana</option>
+    <option value="Carrot">Carrot</option>
+    <option value="Cabbage">Cabbage</option>
+    <option value="Brinjal">Brinjal</option>
+    <option value="Potato">Potato</option>
+    <option value="Onion">Onion</option>
+    <option value="Chili">Chili</option>
+    <option value="Groundnut">Groundnut</option>
+    <option value="Sugarcane">Sugarcane</option>
+    <option value="Maize">Maize</option>
+    <option value="Wheat">Wheat</option>
+</select>
+
+    <br><br>
+
+    <label>Select Symptom:</label>
+    <select name="symptom" required>
+        <option value="Yellow leaves">Yellow leaves</option>
+        <option value="Brown spots">Brown spots</option>
+        <option value="White powder">White powder</option>
+        <option value="Leaf curl">Leaf curl</option>
+        <option value="Holes in leaves">Holes in leaves</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Predict Problem</button>
+</form>
+
+{% if result %}
+<hr>
+<h3>Detected Problem:</h3>
+<p>{{ result.problem }}</p>
+
+<h3>Solution:</h3>
+<p>{{ result.solution }}</p>
+{% endif %}
+<a href="/index"><button>Back</button></a>
+</div>
+</body>
+</html>
